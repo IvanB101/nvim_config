@@ -52,3 +52,14 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 		end, 200)
 	end,
 })
+-- INFO: required since changing from master to main in nvim-treesitter
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function(args)
+		local lang = vim.treesitter.language.get_lang(args.match)
+		local parsers = vim.api.nvim_get_runtime_file("parser/" .. lang .. ".*", false)
+
+		if #parsers > 0 then
+			vim.treesitter.start(args.buf, lang)
+		end
+	end,
+})

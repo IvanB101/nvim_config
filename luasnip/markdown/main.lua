@@ -11,6 +11,28 @@ local snippets = {
 		end) })
 	),
 	s(
+		{ trig = "intlink" },
+		fmta("[[<>]]", {
+			f(function()
+				local path = vim.fn.getreg("+")
+				return vim.fn.fnamemodify(path, ":t")
+			end),
+		})
+	),
+	s(
+		{ trig = "tags" },
+		fmta(
+			[[
+---
+tags: <>
+---
+        ]],
+			{
+				i(1),
+			}
+		)
+	),
+	s(
 		{ trig = "json" },
 		fmta(
 			[[
@@ -21,6 +43,7 @@ local snippets = {
 			{ i(1) }
 		)
 	),
+	s({ trig = "def" }, t([[### Definition]])),
 }
 
 return snippets

@@ -6,15 +6,16 @@ local rep = require("luasnip.extras").rep
 local fmta = require("luasnip.extras.fmt").fmta
 
 local snippets = {
-	s({ trig = ";mbb", snippetType = "autosnippet", wordTrig = false }, fmta([[\mathbb{<>}]], { i(1) })),
-	s({ trig = ";mbf", snippetType = "autosnippet", wordTrig = false }, fmta([[\mathbf{<>}]], { i(1) })),
-	s({ trig = ";f", snippetType = "autosnippet", wordTrig = false }, fmta([[\frac{<>}{<>}]], { i(1), i(2) })),
-	s({ trig = ";l", snippetType = "autosnippet", wordTrig = false }, t([[\left]], { i(1), i(2) })),
+	s({ trig = ";bb", snippetType = "autosnippet", wordTrig = false }, fmta([[\mathbb{<>}]], { i(1) })),
+	s({ trig = ";bf", snippetType = "autosnippet", wordTrig = false }, fmta([[\mathbf{<>}]], { i(1) })),
+	s({ trig = ";f", snippetType = "autosnippet", wordTrig = false }, fmta([[\dfrac{<>}{<>}]], { i(1), i(2) })),
+	s({ trig = ";la", snippetType = "autosnippet", wordTrig = false }, t([[\leftarrow]], { i(1), i(2) })),
+	s({ trig = ";ra", snippetType = "autosnippet", wordTrig = false }, t([[\rightarrow]], { i(1), i(2) })),
 	s({ trig = ";v", snippetType = "autosnippet", wordTrig = false }, fmta([[\vec{<>}]], { i(1) })),
-	s({ trig = ";r", snippetType = "autosnippet", wordTrig = false }, t([[\right]], { i(1), i(2) })),
-	s({ trig = ";s", snippetType = "autosnippet", wordTrig = false }, fmta([[\sqrt{<>}]], { i(1) })),
-	s({ trig = ";t", snippetType = "autosnippet", wordTrig = false }, fmta([[\text{<>}]], { i(1) })),
-
+	s(
+		{ trig = ";cv", snippetType = "autosnippet", wordTrig = false },
+		fmta([[\begin{bmatrix} <> \end{bmatrix}]], { i(1) })
+	),
 	s(
 		{ trig = "begin" },
 		fmta(
@@ -26,10 +27,15 @@ local snippets = {
 			{ i(1), i(0), rep(1) }
 		)
 	),
+	s({ trig = "int" }, fmta([[\int{<>}]], { i(1) })),
+	s({ trig = "sqrt" }, fmta([[\sqrt{<>}]], { i(1) })),
+	s({ trig = "text" }, fmta([[\text{<>}]], { i(1) })),
 	s({ trig = "ceil" }, fmta([[ \lceil <>\rceil ]], { i(1) })),
 	s({ trig = "floor" }, fmta([[ \lfloor <>\rfloor ]], { i(1) })),
 	s({ trig = "choose" }, fmta([[ {<>\choose <>} ]], { i(1), i(2) })),
 	s({ trig = "conjugate" }, fmta([[ \overline{<>} ]], { i(1) })),
+	s({ trig = "der" }, fmta([[ \dfrac{d<>}{d<>} ]], { i(1), i(2, "x") })),
+	s({ trig = "pder" }, fmta([[ \dfrac{\partial <>}{\partial <>} ]], { i(1), i(2, "x") })),
 }
 
 local surround = {
